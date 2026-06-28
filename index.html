@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial buat Kk Pina ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght=700&family=Playfair+Display:ital,wght=1,600&family=Poppins:wght=400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" src="butterflies.mp3" loop></audio>
+
+    <div class="scrapbook-bg-elements">
+        <div class="bg-leaf item-1">🌻</div>
+        <div class="bg-leaf item-2">🍃</div>
+        <div class="bg-leaf item-3">✨</div>
+        <div class="bg-leaf item-4">🧸</div>
+    </div>
+
+    <div class="main-wrapper">
+        
+        <div class="loading-screen" id="loading-page">
+            <div class="flower-container">
+                <div class="main-flower">🌻</div>
+                <div class="sparkle-mini">✨</div>
+            </div>
+            <p class="loading-text">SABAR YA KK PINA JELEKK</p>
+        </div>
+
+        <div class="page active" id="page-intro">
+            <div class="lock-header">
+                <div class="bear-avatar-wrapper">
+                    <span class="bear-avatar" id="avatar-beruang">🧸</span>
+                    <span class="heart-badge">🌻</span>
+                </div>
+                <h3 id="petunjuk-sandi">Sandi HP Aku 📱</h3>
+                <div class="wrong-counter" id="hitung-salah">Kesempatan salah: 0/8</div>
+            </div>
+            
+            <div class="dots-container">
+                <div class="dot"><span></span></div>
+                <div class="dot"><span></span></div>
+                <div class="dot"><span></span></div>
+                <div class="dot"><span></span></div>
+                <div class="dot"><span></span></div>
+                <div class="dot"><span></span></div>
+            </div>
+
+            <div class="keypad-grid">
+                <button class="key-btn" onclick="tekanAngka('1')">1</button>
+                <button class="key-btn" onclick="tekanAngka('2')">2</button>
+                <button class="key-btn" onclick="tekanAngka('3')">3</button>
+                <button class="key-btn" onclick="tekanAngka('4')">4</button>
+                <button class="key-btn" onclick="tekanAngka('5')">5</button>
+                <button class="key-btn" onclick="tekanAngka('6')">6</button>
+                <button class="key-btn" onclick="tekanAngka('7')">7</button>
+                <button class="key-btn" onclick="tekanAngka('8')">8</button>
+                <button class="key-btn" onclick="tekanAngka('9')">9</button>
+                <button class="key-btn back-btn" onclick="hapusAngka()">⌫</button>
+                <button class="key-btn" onclick="tekanAngka('0')">0</button>
+                <button class="key-btn heart-submit-btn" onclick="submitSandi()">🌻</button>
+            </div>
+        </div>
+
+        <div class="page" id="page-slide1">
+            <div class="letter-card">
+                <div class="paper-clip">📎</div>
+                <h2>HALOO KK PINAA🍓!!</h2>
+                <div class="letter-content">
+                    <p style="font-weight: 500; font-size: 14px; color: #b68200; margin-bottom: 12px;">HOWWSS YOUR DAY🌻???</p>
+                    <p>Kenalin nih namaku M. Dary rafif aulia martin yang biasa kk panggil apip GANTENGLUCUIMUTBGTTT🥴, eh eh eh tau ga??,kemaren aku sempet buat puisi, tapi… pas pertengahan otakku buntuu😭😭, bantuin deh buat mikirin puisiku ni <b>(JANGAN KETAWA YA BAGONG!!)</b></p>
+                    
+                    <div class="romantic-highlight">
+                        "Ada yang berubah selama ini<br>
+                        Aku berjalan dengan tanpa jiwa<br>
+                        Dan tersenyum tanpa rasa<br><br>
+                        Di tengah hujan yang lebat, bumi terasa lautan abu-abu tanpa tepi<br>
+                        Entah darimana, Kau datang bagai secerah surya di tengah hujan yang membanjiri<br><br>
+                        Tak jelas arah<br>
+                        Tak jelas tujuan<br>
+                        Seperti hujan yang membasahi hati yang terluka"
+                    </div>
+                    
+                    <p style="font-style: italic; color: #738779;">Udahhh segitu doang kepikir🥲, IYAA KALO ALAY ANEH JELEKK, namanya juga first time buat puisi kokk.</p>
+                </div>
+            </div>
+            <button class="btn-custom" onclick="gantiHalaman('page-slide1', 'page-slide2')">Slide Selanjutnya ➡️</button>
+        </div>
+
+        <div class="page" id="page-slide2">
+            <div class="letter-card">
+                <div class="paper-clip">📎</div>
+                <h2>Cerita Kemarin... 🤔</h2>
+                <div class="letter-content">
+                    <p>Eh tau ga kemaren pas kita jalan2? Aslii pinn itu gugupnya aku masii ada, dan maaf benerr yaa emang aku ga peka pas waktu itu. Aku ga tauuu bener masalah jalan sama cewe, disituu aku kepikiran abis jalan <i>“eh si pina mau ga ya samaku dengan sifat aslinya aku gini”</i> gituu pikiranku...</p>
+                    
+                    <div class="care-sticky-note">
+                        <p style="color: #2d6a4f !important; font-weight: bold;">Notes Janji Apip: 📜</p>
+                        <p style="color: #40916c !important; font-size: 13px !important; margin-top: 5px;">Maafff benerr lain kali ga ngulangi lagii dehh nanti aku belajar tentang skincare, make up, terutama <b>“KEPEKAAN”</b> sama pina biar pina ga bosen dekat sama saya xixixi</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-custom" onclick="gantiHalaman('page-slide2', 'page-slide3')">Slide Selanjutnya ➡️</button>
+        </div>
+
+        <div class="page" id="page-slide3">
+            <div class="letter-card">
+                <div class="paper-clip">📎</div>
+                <h2>Next Plan! 🤪</h2>
+                <div class="letter-content">
+                    <p>Yaudah pinn segitu aja yaa penyampaian darikuu Oh ya nanti photobooth lagii soalnya jelekk benerr hasilnya, aku sekarang udah banyak nii refrensi foto bagus dan gacor abiss🤪</p>
+                    
+                    <div class="final-task">
+                        Entah kapan kita bakal ketemuan lagi tapii pastii kok ketemu walaupun aku harus nunggu 4 tahun untuk bertemu pina, DADAH Kk pinacantekkkkbadaskerengacor👋👋<br><br>
+                        <span style="font-family: 'Caveat', cursive; font-size: 24px;">Salam hormat kpd sang ketua 🫡</span><br>
+                        <b>Assalamualaikum wr wb</b>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-custom" onclick="gantiHalaman('page-slide3', 'page-gallery')">Lihat Galeri Foto 📸</button>
+        </div>
+
+        <div class="page" id="page-gallery">
+            <h2 class="section-title">Memories of Us 📸✨</h2>
+            <div class="polaroid-gallery">
+                <div class="polaroid-item"><img src="foto1.jpeg"><span>Apip GANTENGLUCUIMUT 😎</span></div>
+                <div class="polaroid-item"><img src="foto2.jpeg"><span>Momen seru bareng 🥳</span></div>
+                <div class="polaroid-item"><img src="foto3.jpeg"><span>Hangout ter-gacor kita! ✨</span></div>
+                <div class="polaroid-item"><img src="foto4.jpeg"><span>PEREMPUAN TERGACOR 🍓👑</span></div>
+                <div class="polaroid-item"><img src="foto5.jpeg"><span>Lagi mikirin apa tuh? 😜</span></div>
+                <div class="polaroid-item"><img src="foto6.jpeg"><span>HTSKU YANG TERGACOR 🔥🤝</span></div>
+            </div>
+            <button class="btn-custom" style="margin-top: 45px;" onclick="pindahKePenutup()">Akhir Kata 💌</button>
+        </div>
+
+        <div class="page" id="page-penutup">
+            <div class="header-section">
+                <h1 style="font-family: 'Playfair Display', serif; font-style: italic; text-align:center;">Satu Pertanyaan Terakhir..</h1>
+                <div style="text-align:center; font-size:50px; margin:20px 0;" id="emoji-penutup">🧸❓</div>
+            </div>
+            
+            <div class="letter-card interactive-card">
+                <h3 id="teks-penutup-interaktif">Apip ganteng banget engga?? 👉👈</h3>
+                <div class="button-prank-wrapper">
+                    <button class="btn-choice mau" onclick="klikMauPeluk()">Ganteng Banget! 💡</button>
+                    <button class="btn-choice gak" id="btn-gak-mau" onmouseover="hindariTombol()" onclick="hindariTombol()">Engga 😜</button>
+                </div>
+            </div>
+            
+            <button class="btn-custom btn-loop-back" style="display: none;" id="btn-reset-momen" onclick="ulangMomen()">🔄 Putar Lagi</button>
+        </div>
+
+        <div class="music-bar-container">
+            <div class="music-info">
+                <div class="vinyl-disc" id="piringan-hitam" onclick="kontrolMusik()"></div>
+                <div class="song-details">
+                    <span class="song-title">Butterflies</span>
+                    <span class="song-artist">Abe Parker</span>
+                </div>
+            </div>
+            <div class="like-btn" onclick="efekKlikHati()">🌻</div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

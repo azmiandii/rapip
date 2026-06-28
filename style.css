@@ -1,0 +1,182 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fffbf0 0%, #f0f7f4 50%, #e1eedd 100%),
+                url('https://www.transparenttextures.com/patterns/aged-paper.png');
+    background-blend-mode: multiply; 
+    background-attachment: fixed;
+    color: #3d4a41;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.scrapbook-bg-elements .bg-leaf {
+    position: fixed; 
+    font-size: 70px; 
+    opacity: 0.22; 
+    pointer-events: none; 
+    z-index: 0;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.02));
+}
+.item-1 { top: 8%; left: 6%; transform: rotate(-20deg); font-size: 85px; }
+.item-2 { bottom: 10%; right: 5%; transform: rotate(25deg); }
+.item-3 { top: 40%; right: 8%; font-size: 40px; opacity: 0.3; }
+.item-4 { bottom: 35%; left: 4%; font-size: 65px; }
+
+.main-wrapper {
+    width: 100%;
+    max-width: 412px;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #f7fdf9 0%, #fffdf0 100%);
+    box-shadow: 0 40px 90px rgba(184, 216, 190, 0.35);
+    position: relative;
+    padding: 60px 24px 135px 24px;
+    display: flex;
+    flex-direction: column;
+    border: 12px solid #ffffff;
+    border-radius: 45px;
+    z-index: 10;
+}
+
+.main-wrapper::after {
+    content: '🧸🌻✨';
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 22px;
+    letter-spacing: 2px;
+    opacity: 0.85;
+    z-index: 99;
+}
+.main-wrapper::before {
+    content: '🍃✨';
+    position: absolute;
+    top: 18px;
+    left: 25px;
+    font-size: 18px;
+    opacity: 0.75;
+    z-index: 99;
+}
+
+/* LOADING SCREEN */
+.loading-screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #fffdf6; z-index: 9999;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 30px; text-align: center; border-radius: 32px;
+}
+.flower-container { position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center; }
+.main-flower { font-size: 75px; animation: kembangMekar 2s infinite ease-in-out; }
+.sparkle-mini { position: absolute; top: 0; right: 0; font-size: 24px; animation: kilau 1s infinite alternate; }
+
+@keyframes kembangMekar {
+    0%, 100% { transform: scale(0.9) rotate(0deg); }
+    50% { transform: scale(1.15) rotate(180deg); }
+}
+@keyframes kilau { to { transform: scale(1.3); opacity: 0.5; } }
+.loading-text { margin-top: 25px; font-weight: 600; font-size: 17px; color: #db9d00; }
+
+/* PAGES SYSTEM */
+.page {
+    display: none; width: 100%; opacity: 0; transform: scale(0.96) translateY(10px);
+    transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.page.active { display: flex; flex-direction: column; align-items: center; opacity: 1; transform: scale(1) translateY(0); }
+
+/* KEYPAD LOCKSCREEN */
+.lock-header { text-align: center; margin-top: 20px; margin-bottom: 25px; }
+.bear-avatar-wrapper { position: relative; display: inline-block; margin-bottom: 12px; }
+.bear-avatar { font-size: 80px; display: inline-block; }
+.bear-avatar.shake { animation: gelengGelenk 0.4s ease-in-out; }
+.bear-avatar.happy { animation: lompatHore 0.5s ease-in-out; }
+
+@keyframes gelengGelenk {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+}
+@keyframes lompatHore {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px) scale(1.1); }
+}
+.heart-badge { position: absolute; bottom: 5px; right: -5px; font-size: 24px; }
+#petunjuk-sandi { font-size: 16px; font-weight: 600; color: #c48b00; min-height: 48px; }
+.wrong-counter { background: #fff3cd; color: #a17000; padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; margin-top: 8px; }
+
+.dots-container { display: flex; gap: 14px; margin-bottom: 35px; justify-content: center; }
+.dot { width: 16px; height: 16px; border: 2px solid #b3cbb9; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fff; }
+.dot span { width: 0px; height: 0px; background: #88b493; border-radius: 50%; transition: all 0.2s ease; }
+.dot.active span { width: 8px; height: 8px; }
+
+.keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 260px; }
+.key-btn {
+    width: 64px; height: 64px; background: #ffffff; border: 2px solid #f6fbf7; border-radius: 50%;
+    font-size: 22px; font-weight: 600; color: #5a7a63; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; transition: all 0.1s ease;
+    box-shadow: 0 4px 10px rgba(136, 180, 147, 0.08);
+}
+.key-btn:active { background: #eef7f0; transform: scale(0.92); }
+.back-btn { background: transparent; border: none; box-shadow: none; color: #88b493; font-size: 18px; }
+.heart-submit-btn { background: #ffeaa7; border-color: #fbd26a; font-size: 24px; color: #ffb300; }
+
+/* DIARY ELEMENTS */
+.letter-card {
+    background: #ffffff; border-radius: 24px; padding: 30px 24px;
+    border: 1px solid #f0f7f2; box-shadow: 0 10px 30px rgba(136,180,147,0.04);
+    width: 100%; margin-bottom: 25px; position: relative;
+}
+.paper-clip { position: absolute; top: -15px; left: 25px; font-size: 26px; transform: rotate(15deg); }
+.letter-card h2 { font-family: 'Caveat', cursive; font-size: 38px; color: #cc9600; margin-bottom: 18px; }
+.letter-content p { font-size: 13.5px; line-height: 1.8; color: #434e46; text-align: justify; margin-bottom: 16px; }
+.romantic-highlight { background: #fffdf2; border-left: 3.5px solid #fed14d; padding: 14px 18px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: #916b00; border-radius: 0 12px 12px 0; margin: 22px 0; text-align: left; }
+.care-sticky-note { background: #f6fdf9; padding: 16px; border-radius: 12px; margin: 15px 0; border-left: 3px solid #64c28c; text-align: left; }
+.final-task { background: linear-gradient(135deg, #ffffff, #f4faf6); border: 1.5px dashed #8ec3a1; padding: 18px; border-radius: 16px; margin-top: 25px; font-size: 13.5px; color: #2d6a4f; text-align: center; line-height: 1.6; }
+
+/* POLAROID GRID - SAMA RATA DAN SIMETRIS */
+.section-title { font-family: 'Caveat', cursive; font-size: 38px; text-align: center; margin-bottom: 25px; color: #cc9600; }
+.polaroid-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+.polaroid-item { 
+    background: #ffffff; padding: 10px 10px 18px 10px; box-shadow: 0 8px 20px rgba(136,180,147,0.06); 
+    border: 1px solid #f0f7f2; text-align: center; position: relative; border-radius: 4px; 
+    width: 100%; display: flex; flex-direction: column; justify-content: space-between;
+}
+.polaroid-item::before { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 38px; height: 12px; background: rgba(254, 237, 177, 0.5); }
+.polaroid-item:nth-child(2n+1) { transform: rotate(-2deg); }
+.polaroid-item:nth-child(2n+2) { transform: rotate(2.5deg); }
+
+/* Tinggi gambar dikunci rata agar tidak kecil sebelah */
+.polaroid-item img { width: 100%; height: 140px; object-fit: cover; border-radius: 2px; background-color: #f7faf8; }
+.polaroid-item span { font-family: 'Caveat', cursive; font-size: 16px; display: block; margin-top: 8px; color: #5a7a63; font-weight: bold; }
+
+/* BUTTONS & PRANK */
+.btn-custom { background: #88b493; border: none; padding: 12px 35px; font-size: 14px; font-weight: 600; color: #ffffff; border-radius: 30px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; margin-top: 15px; }
+.interactive-card { text-align: center; padding: 35px 20px; }
+.button-prank-wrapper { position: relative; display: flex; justify-content: center; gap: 20px; align-items: center; min-height: 70px; width: 100%; }
+.btn-choice { padding: 12px 28px; font-size: 14.5px; font-weight: 600; border-radius: 25px; cursor: pointer; border: none; }
+.btn-choice.mau { background: #fed14d; color: #614600; }
+.btn-choice.gak { background: #f4faf6; color: #5a7a63; border: 1.5px solid #d1e2d6; position: relative; z-index: 50; }
+
+/* PLAYER BAR DESAIN KUNING MATAHARI */
+.music-bar-container { position: fixed; bottom: 25px; width: 86%; max-width: 355px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-radius: 30px; box-shadow: 0 12px 35px rgba(136, 180, 147, 0.15); display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; z-index: 2000; left: 50%; transform: translateX(-50%); border: 1px solid rgba(255,255,255,0.8); }
+.music-info { display: flex; align-items: center; gap: 14px; }
+.vinyl-disc { width: 44px; height: 44px; background: radial-gradient(circle, #fed14d 25%, #fcd975 26%, #fff3cd 100%); border-radius: 50%; position: relative; cursor: pointer; }
+.vinyl-disc::before { content: ''; position: absolute; width: 12px; height: 12px; background: #ffffff; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.vinyl-disc.playing { animation: spinDisc 3.5s linear infinite; }
+@keyframes spinDisc { 100% { transform: rotate(360deg); } }
+.song-details { display: flex; flex-direction: column; text-align: left; }
+.song-title { font-size: 13px; font-weight: 600; color: #434e46; }
+.song-artist { font-size: 10px; color: #738779; }
+.like-btn { color: #fbc223; font-size: 20px; cursor: pointer; }
+
+.heart-fall { position: fixed; top: -20px; pointer-events: none; z-index: 1000; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
